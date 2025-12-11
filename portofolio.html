@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title>Alex Creative - Designer & Video Editor Portfolio</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         /* Variabel CSS untuk Light Mode */
@@ -114,9 +114,33 @@
             color: var(--secondary-color);
         }
 
+        .hero .highlight {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
         /* About Section */
         .about {
             padding: 40px 0;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 25px var(--shadow-color);
+            border: 1px solid rgba(13, 110, 253, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .card p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
         }
 
         .section-title {
@@ -161,14 +185,16 @@
 
         .project-card {
             background-color: var(--card-bg);
-            border-radius: 8px;
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 6px var(--shadow-color);
-            transition: transform 0.3s;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(13, 110, 253, 0.1);
         }
 
         .project-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px var(--shadow-color);
         }
 
         .project-img {
@@ -285,9 +311,44 @@
                 font-size: 2rem;
             }
 
+            .hero .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero .cta-buttons .btn {
+                margin-bottom: 15px;
+                width: 100%;
+                max-width: 250px;
+            }
+
             .projects-grid {
                 grid-template-columns: 1fr;
             }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        /* Loading animation */
+        .loading {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Enhanced card styling */
+        .card, .project-card {
+            animation: fadeInUp 0.6s ease forwards;
         }
     </style>
 </head>
@@ -312,68 +373,79 @@
         </header>
 
         <section class="hero">
-            <h1>Hi, I'm John Doe</h1>
-            <p>Full-stack developer specializing in modern web technologies</p>
+            <h1>Hi, I'm <span class="highlight">Alex Creative</span></h1>
+            <p>Professional <span class="highlight">Designer & Video Editor</span> crafting visual stories that inspire and engage audiences</p>
+            <div style="margin-top: 30px;">
+                <a href="#projects" class="btn" style="margin-right: 15px; text-decoration: none; display: inline-block;">View My Work</a>
+                <a href="#contact" class="btn" style="background: transparent; color: var(--primary-color); border: 2px solid var(--primary-color); text-decoration: none; display: inline-block;">Let's Work Together</a>
+            </div>
         </section>
 
         <section id="about" class="about">
             <h2 class="section-title">About Me</h2>
             <div class="card">
-                <p>I'm a passionate developer with 5 years of experience building web applications. I specialize in JavaScript frameworks and have worked with both frontend and backend technologies.</p>
-                <p>When I'm not coding, I enjoy hiking, photography, and playing guitar.</p>
+                <p>I'm a passionate creative professional with over 6 years of experience in graphic design and video editing. I specialize in creating stunning visual content for brands, social media, and advertising campaigns.</p>
+                <p>My expertise spans from brand identity design to motion graphics and video post-production. I love transforming ideas into compelling visual narratives that captivate audiences and drive engagement.</p>
+                <p>When I'm not creating, I enjoy exploring new design trends, photography, and attending creative workshops to stay ahead in the fast-paced world of digital media.</p>
             </div>
         </section>
 
         <section id="skills" class="skills">
             <h2 class="section-title">My Skills</h2>
             <div class="skills-container">
-                <span class="skill">HTML</span>
-                <span class="skill">CSS</span>
-                <span class="skill">JavaScript</span>
-                <span class="skill">React</span>
-                <span class="skill">Node.js</span>
-                <span class="skill">Git</span>
-                <span class="skill">Responsive Design</span>
-                <span class="skill">UI/UX</span>
+                <span class="skill">Adobe Photoshop</span>
+                <span class="skill">Adobe Illustrator</span>
+                <span class="skill">Adobe Premiere Pro</span>
+                <span class="skill">Adobe After Effects</span>
+                <span class="skill">Final Cut Pro</span>
+                <span class="skill">DaVinci Resolve</span>
+                <span class="skill">Motion Graphics</span>
+                <span class="skill">Brand Identity</span>
+                <span class="skill">UI/UX Design</span>
+                <span class="skill">Typography</span>
+                <span class="skill">Color Theory</span>
+                <span class="skill">Video Production</span>
             </div>
         </section>
 
         <section id="projects" class="projects">
-            <h2 class="section-title">My Projects</h2>
+            <h2 class="section-title">Featured Projects</h2>
             <div class="projects-grid">
                 <div class="project-card">
-                    <img src="https://via.placeholder.com/400x200" alt="Project 1" class="project-img">
+                    <img src="https://images.unsplash.com/photo-1541462608143-67571c6738dd?w=400&h=200&fit=crop" alt="Brand Identity Design" class="project-img">
                     <div class="project-content">
-                        <h3 class="project-title">E-commerce Website</h3>
-                        <p>A full-featured online store with payment integration and admin dashboard.</p>
+                        <h3 class="project-title">Corporate Brand Identity</h3>
+                        <p>Complete brand identity package including logo design, color palette, typography, and brand guidelines for a tech startup.</p>
                         <div class="project-tags">
-                            <span class="tag">React</span>
-                            <span class="tag">Node.js</span>
-                            <span class="tag">MongoDB</span>
+                            <span class="tag">Logo Design</span>
+                            <span class="tag">Brand Guidelines</span>
+                            <span class="tag">Adobe Illustrator</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="project-card">
-                    <img src="https://via.placeholder.com/400x200" alt="Project 2" class="project-img">
+                    <img src="https://images.unsplash.com/photo-1574269919953-9c66276943da?w=400&h=200&fit=crop" alt="Video Editing Project" class="project-img">
                     <div class="project-content">
-                        <h3 class="project-title">Task Management App</h3>
-                        <p>A productivity application for managing tasks with drag-and-drop functionality.</p>
+                        <h3 class="project-title">Product Launch Video</h3>
+                        <p>60-second promotional video featuring motion graphics, kinetic typography, and professional color grading for product launch campaign.</p>
                         <div class="project-tags">
-                            <span class="tag">Vue.js</span>
-                            <span class="tag">Firebase</span>
+                            <span class="tag">Video Editing</span>
+                            <span class="tag">Motion Graphics</span>
+                            <span class="tag">After Effects</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="project-card">
-                    <img src="https://via.placeholder.com/400x200" alt="Project 3" class="project-img">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=200&fit=crop" alt="UI Design Project" class="project-img">
                     <div class="project-content">
-                        <h3 class="project-title">Weather Dashboard</h3>
-                        <p>Real-time weather information with 5-day forecast and location search.</p>
+                        <h3 class="project-title">Mobile App UI/UX Design</h3>
+                        <p>Complete UI/UX design for fitness mobile app including user journey mapping, wireframing, and high-fidelity prototypes.</p>
                         <div class="project-tags">
-                            <span class="tag">JavaScript</span>
-                            <span class="tag">API</span>
+                            <span class="tag">UI Design</span>
+                            <span class="tag">UX Research</span>
+                            <span class="tag">Figma</span>
                         </div>
                     </div>
                 </div>
@@ -400,12 +472,15 @@
         </section>
 
         <footer>
-            <p>&copy; 2023 My Portfolio. All rights reserved.</p>
+            <p>© 2024 Alex Creative Portfolio. All rights reserved.</p>
+            <p>Available for freelance projects and collaborations</p>
             <div class="social-links">
-                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-behance"></i></a>
+                <a href="#"><i class="fab fa-dribbble"></i></a>
                 <a href="#"><i class="fab fa-linkedin"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
                 <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-vimeo"></i></a>
+            </div>
             </div>
         </footer>
     </div>
@@ -454,8 +529,51 @@
         const contactForm = document.querySelector('.contact-form');
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
-            alert('Thank you for your message! I will get back to you soon.');
+            
+            // Get form data
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Show success message
+            const successMsg = document.createElement('div');
+            successMsg.innerHTML = `
+                <div style="background: var(--primary-color); color: white; padding: 15px; border-radius: 8px; margin-top: 20px; text-align: center;">
+                    <i class="fas fa-check-circle" style="margin-right: 8px;"></i>
+                    Thank you ${name}! Your message has been received. I'll get back to you within 24 hours.
+                </div>
+            `;
+            
+            this.parentNode.appendChild(successMsg);
             this.reset();
+            
+            // Remove success message after 5 seconds
+            setTimeout(() => {
+                successMsg.remove();
+            }, 5000);
+        });
+
+        // Add smooth reveal animation for sections
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Apply animation to cards and project cards
+        document.querySelectorAll('.card, .project-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
         });
     </script>
 </body>
